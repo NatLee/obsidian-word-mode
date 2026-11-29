@@ -1888,7 +1888,15 @@ await fresh('前面\n\n| 甲 | 乙 |\n| --- | --- |\n| a1 | b1 |\n| a2 | b2 |\n\
   assert(groupNames === '表格,列與欄,段落,移動,對齊,排序', '「表格」分頁的群組：' + groupNames);
 
   // 欄把手：選取整欄、開選單；選單裡的指令作用在選取的那一欄
-  click(grips('col')[1]);
+  // 選單的位置要在選取之前量：選取後把手換成新的元素，舊的離開畫面，量起來是 (0, 0)（選單跑到視窗左上角）
+  const colGrip = grips('col')[1];
+  colGrip.getBoundingClientRect = function () { return this.isConnected ? { left: 120, top: 80, right: 142, bottom: 90, width: 22, height: 10 } : { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; };
+  let gripAt = null;
+  const showAtPos = mock.Menu.prototype.showAtPosition;
+  mock.Menu.prototype.showAtPosition = function (p) { gripAt = p; return showAtPos.call(this, p); };
+  click(colGrip);
+  mock.Menu.prototype.showAtPosition = showAtPos;
+  assert(!colGrip.isConnected && gripAt && gripAt.x === 120 && gripAt.y === 90, '按欄把手：選單開在把手下面（位置在把手被換掉之前量的）：' + JSON.stringify(gripAt));
   const sel = view.pm.state.selection;
   assert(typeof sel.isColSelection === 'function' && sel.isColSelection() && !sel.isRowSelection(), '按欄把手：選取整欄');
   let menu = mock.Menu.last.items.map(i => i.title);
