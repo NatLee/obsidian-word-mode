@@ -1,5 +1,6 @@
 import { TableView } from 'prosemirror-tables';
 import { CALLOUT_TYPES, calloutIcon, CODE_LANGUAGES, deleteTableAt } from './commands.js';
+import { closeLangPicker, langLabel, openLangPicker } from './langpicker.js';
 import { t, key } from './i18n.js';
 import { FOOTNOTE_DEF, FOOTNOTE_REF, footnoteBody, footnoteText, removeFootnote } from './footnotes.js';
 import { el, whenVisible, onPress, onKeyPress, keepFocus } from './dom.js';
@@ -674,7 +675,9 @@ class CodeBlockView implements NodeView {
   declare ctx: Partial<NodeViewContext>;
   declare dom: HTMLDivElement;
   declare head: HTMLDivElement;
-  declare sel: HTMLSelectElement;
+  // 右上角的語言名稱，按下去開語言選單（langpicker.ts）
+  declare langBtn: HTMLButtonElement;
+  declare langText: HTMLSpanElement;
   declare editBtn: HTMLButtonElement;
   declare srcBtn: HTMLButtonElement;
   declare copy: HTMLButtonElement;
@@ -701,8 +704,22 @@ class CodeBlockView implements NodeView {
     this.dom = el('div', 'wm-codeblock');
     this.head = el('div', 'wm-code-head', this.dom);
     this.head.contentEditable = 'false';
-    this.sel = el('select', 'wm-code-langsel dropdown', this.head);
-    this.sel.setAttribute('aria-label', t('程式語言'));
+    this.langBtn = el('button', 'wm-code-lang', this.head);
+    this.langBtn.type = 'button';
+    this.langBtn.setAttribute('aria-haspopup', 'dialog');
+    this.langText = el('span', 'wm-code-lang-text', this.langBtn);
+    const chev = el('span', 'wm-code-lang-chev', this.langBtn);
+    if (this.ctx.icon) this.ctx.icon(chev, 'chevron-down', '▾'); else chev.textContent = '▾';
+    keepFocus(this.langBtn);
+    this.langBtn.addEventListener('click', () => {
+      openLangPicker(this.langBtn, {
+        current: (this.node.attrs as CodeBlockAttrs).params || '',
+        isMobile: !!this.dom.closest('.wm-mobile'),
+        icon: (target, name, fallback) => { if (this.ctx.icon) this.ctx.icon(target, name, fallback); else target.textContent = fallback; },
+        pick: lang => { if (!this.setLang(lang)) this.view.focus(); },
+        cancel: () => this.view.focus(),
+      });
+    });
     el('span', 'wm-code-spacer', this.head);
     const btn = (cls: string, label: string, icon: string, fallback: string, run: () => void): HTMLButtonElement => cornerButton(this.head, this.ctx, cls, label, icon, fallback, run);
     this.editBtn = btn('wm-code-edit', t('編輯圖表（表單或程式碼，含即時預覽）'), 'workflow', t('編輯圖表'), () => { const pos = this.getPos(); if (pos != null && this.ctx.editMermaid) this.ctx.editMermaid(pos); });
@@ -710,14 +727,6 @@ class CodeBlockView implements NodeView {
     this.copy = btn('wm-code-copy', t('複製程式碼'), 'copy', t('複製'), () => copyWithFeedback(this.copy, this.node.textContent));
     // 只有顯示成結果的區塊（圖表、查詢）有：整塊是一張圖，不像程式碼可以選取文字再刪。名稱在 syncPreview 依語言換
     this.delBtn = btn('wm-code-delete', t('刪除圖表'), 'trash-2', t('刪除圖表'), () => deleteNode(this));
-    this.sel.addEventListener('change', () => {
-      if (this.sel.value === '__other') {
-        this.syncSelect();
-        if (this.ctx.prompt) this.ctx.prompt(t('程式語言'), (this.node.attrs as CodeBlockAttrs).params || '', 'python, sql, json…', v => this.setLang(v.trim()));
-        return;
-      }
-      this.setLang(this.sel.value);
-    });
     // 行號放在程式碼左邊的欄；開啟行號時程式碼不自動換行，行號才對得上
     this.body = el('div', 'wm-code-body', this.dom);
     this.gutter = el('div', 'wm-code-gutter', this.body);
@@ -747,13 +756,16 @@ class CodeBlockView implements NodeView {
     this.more.addEventListener('click', () => { this.expanded = !this.expanded; this.syncTall(); });
     // 結果是另外非同步畫出來的（圖表、查詢），大小變了就重新判斷要不要收合
     if (typeof ResizeObserver !== 'undefined') { this.sizer = new ResizeObserver(() => this.syncTall()); this.sizer.observe(this.preview); }
-    this.syncSelect();
+    this.syncLang();
     this.syncLines();
     this.syncPreview(true);
   }
   lang(): string { return ((this.node.attrs as CodeBlockAttrs).params || '').trim().split(/\s+/)[0].toLowerCase(); }
-  setLang(lang: string): void {
-    if (setNodeAttrs(this, { params: lang })) this.view.focus();
+  // 回傳有沒有改成功（語言沒變、區塊已經不在時是 false）
+  setLang(lang: string): boolean {
+    if (!setNodeAttrs(this, { params: lang })) return false;
+    this.view.focus();
+    return true;
   }
   toggleSource(): void {
     const on = !this.dom.classList.contains('show-code');
@@ -767,15 +779,14 @@ class CodeBlockView implements NodeView {
     this.view.dispatch(this.view.state.tr.setSelection((this.view.state.selection.constructor as typeof Selection).near(this.view.state.doc.resolve(pos + 1))));
     this.view.focus();
   }
-  syncSelect(): void {
+  syncLang(): void {
     const cur = ((this.node.attrs as CodeBlockAttrs).params || '').trim();
-    this.sel.replaceChildren();
-    const list = CODE_LANGUAGES.slice();
-    if (cur && !list.some(([v]) => v === cur)) list.push([cur, cur]);
-    // label 是語言名稱或筆記裡寫的語言（不翻譯）；只有 v 是空字串時才是介面文字「純文字」，型別分不出來所以轉型
-    for (const [v, label] of list) { const o = el('option', null, this.sel, v ? label : t(label as I18nKey)); o.value = v; }
-    const o = el('option', null, this.sel, t('其他…')); o.value = '__other';
-    this.sel.value = cur;
+    // 清單裡的語言顯示名稱，清單外的照筆記裡寫的
+    const known = CODE_LANGUAGES.find(([v]) => v === cur);
+    const name = known ? langLabel(known) : cur;
+    this.langText.textContent = name;
+    this.langBtn.dataset.lang = cur;
+    this.langBtn.setAttribute('aria-label', t('程式語言') + t('：') + name);
     this.pre.dataset && (this.pre.dataset.lang = cur);
   }
   syncLines(): void {
@@ -846,12 +857,12 @@ class CodeBlockView implements NodeView {
     if (node.type !== this.node.type) return false;
     const changed = node.attrs.params !== this.node.attrs.params;
     this.node = node;
-    if (changed) this.syncSelect();
+    if (changed) this.syncLang();
     this.syncLines();
     this.syncPreview(false);
     return true;
   }
-  destroy(): void { this.dispose(); if (this.sizer) { this.sizer.disconnect(); this.sizer = null; } }
+  destroy(): void { this.dispose(); closeLangPicker(this.langBtn); if (this.sizer) { this.sizer.disconnect(); this.sizer = null; } }
   stopEvent(e: Event): boolean { const n = e.target as Node | null; return this.head.contains(n) || this.preview.contains(n) || this.more.contains(n); }
   ignoreMutation(m: ViewMutationRecord): boolean {
     return this.head.contains(m.target) || this.preview.contains(m.target) || this.more.contains(m.target) || this.gutter.contains(m.target) || (m.target === this.dom && m.type === 'attributes');

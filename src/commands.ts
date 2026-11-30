@@ -38,6 +38,8 @@ export type Direction = 1 | -1;
 export interface CommandOptions {
   // 沒有選取文字時，格式套用到游標所在的整個詞
   wordAtCursor: boolean;
+  // 設定「Enter 只換行」：一般段落裡 Enter 是段落內的換行、Shift+Enter 才分段（跟 Word 相反，預設關閉）
+  enterLineBreak: boolean;
   // 自動取消 Markdown 不支援的對齊／縮排時呼叫（用來提示使用者）
   onCompat: (() => void) | null;
 }
@@ -50,7 +52,7 @@ function eachRange(state: EditorState, fn: (from: number, to: number) => void): 
 
 // 游標所在的「詞」（像 Word：沒有選取文字時，格式套用到游標所在的詞）
 const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
-export const options: CommandOptions = { wordAtCursor: true, onCompat: null };
+export const options: CommandOptions = { wordAtCursor: true, enterLineBreak: false, onCompat: null };
 
 // Markdown 不支援的組合：標題、清單、引文、表格裡的對齊／縮排；含 [[連結]]、圖片、數學式的段落對齊。
 // 每次修改後自動取消這些格式，讓 Word 畫面看到的跟 Markdown／閱讀模式一樣
@@ -252,6 +254,27 @@ export const CODE_LANGUAGES: CodeLanguage[] = [
   ['go', 'Go'], ['rust', 'Rust'], ['r', 'R'], ['matlab', 'MATLAB'], ['dockerfile', 'Dockerfile'], ['ini', 'INI'],
   ['mermaid', 'Mermaid'], ['dataview', 'Dataview'],
 ];
+
+// 語言常見的別名（筆記裡常直接寫縮寫）：在語言選單裡打這些字也找得到
+const CODE_LANGUAGE_ALIASES: Record<string, string[]> = {
+  python: ['py'], javascript: ['js', 'node'], typescript: ['ts'], bash: ['sh', 'shell', 'zsh'], powershell: ['ps1', 'pwsh'],
+  yaml: ['yml'], markdown: ['md'], cpp: ['c++', 'cc', 'hpp'], csharp: ['cs', 'c#'], go: ['golang'], rust: ['rs'],
+  dockerfile: ['docker'], '': ['text', 'txt', 'plain'],
+};
+
+// 語言選單的搜尋：名稱、存檔的寫法或別名裡有這段字就算；完全相同的排最前面，其次是開頭相同的。
+// label 是 lang 為空字串時的介面文字（已翻譯的「純文字」），翻譯後的名稱也要找得到
+export function matchCodeLanguages(query: string, list: CodeLanguage[] = CODE_LANGUAGES, label: (l: CodeLanguage) => string = l => l[1]): CodeLanguage[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return list.slice();
+  const rank = (l: CodeLanguage): number => {
+    const words = [l[0], label(l).toLowerCase(), ...(CODE_LANGUAGE_ALIASES[l[0]] || [])].filter(Boolean);
+    if (words.some(w => w === q)) return 0;
+    if (words.some(w => w.startsWith(q))) return 1;
+    return words.some(w => w.includes(q)) ? 2 : -1;
+  };
+  return list.map((l, i) => ({ l, r: rank(l), i })).filter(x => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.l);
+}
 
 // 選取範圍裡的段落是否只有純文字（轉成程式碼不會遺失連結、圖片、格式）
 function plainSelection(state: EditorState): boolean {
@@ -1615,6 +1638,44 @@ const selectAtomBefore: Command = (state, dispatch) => {
   return true;
 };
 
+// 設定「Enter 只換行」時，Enter 與 Shift+Enter 對調的範圍：只有一般段落。
+// 清單（Enter 是下一項）、表格（Enter 本來就是換行）、標題（只能一行）照舊
+function lineBreakMode(state: EditorState): boolean {
+  if (!options.enterLineBreak) return false;
+  const $f = state.selection.$from;
+  if ($f.parent.type !== N.paragraph) return false;
+  for (let d = $f.depth - 1; d > 0; d--) {
+    const t = $f.node(d).type;
+    if (t === N.list_item || t === N.table_cell || t === N.table_header) return false;
+  }
+  return true;
+}
+
+// 「Enter 只換行」的 Enter：插入段落內的換行。空的段落照常分段；
+// 在空的一行（前面剛換行，後面沒有字）再按一次 Enter：拿掉那個換行改成分段，連按兩次 Enter 就是新段落
+const enterAsLineBreak: Command = (state, dispatch) => {
+  if (!lineBreakMode(state)) return false;
+  const sel = state.selection;
+  if (sel instanceof TextSelection && sel.empty) {
+    const $p = sel.$from;
+    if (!$p.parent.content.size) return false;
+    const before = $p.nodeBefore;
+    if (before && before.type === N.hard_break && (!$p.nodeAfter || $p.nodeAfter.type === N.hard_break)) {
+      if (dispatch) {
+        const at = $p.pos - before.nodeSize;
+        const tr = state.tr.delete(at, $p.pos);
+        // 換行在段落最後：後面分出來的是新的空段落（不帶原文區塊的 bid）；在中間就照一般的分段
+        if (!$p.nodeAfter) tr.insert(at + 1, N.paragraph.create());
+        else tr.split(at);
+        tr.setSelection(TextSelection.create(tr.doc, at + 2));
+        dispatch(tr.scrollIntoView());
+      }
+      return true;
+    }
+  }
+  return insertHardBreak(state, dispatch);
+};
+
 // 標題行尾按 Enter：下一段回到內文
 const enterAfterHeading: Command = (state, dispatch) => {
   const { $from, empty } = state.selection;
@@ -1650,7 +1711,8 @@ export function buildKeymap(): Record<string, Command> {
     'Mod-Shift-x': toggleStrike, 'Mod-Shift-h': toggleHighlight, 'Mod-`': toggleCode,
     'Mod-l': setAlign('left'), 'Mod-j': setAlign('justify'),
     'Mod-Alt-0': setBlockStyle('p'),
-    'Shift-Enter': chainCommands(insertHardBreak, (s, d) => (s.selection.$from.parent.type === N.heading ? enterAfterHeading(s, d) || baseKeymap.Enter(s, d) : false)),
+    // 設定「Enter 只換行」時，一般段落裡 Shift+Enter 是分段（交給 baseKeymap 的 Enter）
+    'Shift-Enter': chainCommands((s, d) => (lineBreakMode(s) ? baseKeymap.Enter(s, d) : false), insertHardBreak, (s, d) => (s.selection.$from.parent.type === N.heading ? enterAfterHeading(s, d) || baseKeymap.Enter(s, d) : false)),
     // 程式碼區塊、表格裡按 Ctrl+Enter：跳到後面新增的段落
     'Mod-Enter': chainCommands(exitCode, (s, d) => (inTableCell(s) ? exitTable(s, d) : false), insertHardBreak),
     Enter: chainCommands(
@@ -1659,6 +1721,7 @@ export function buildKeymap(): Record<string, Command> {
       (s, d) => (inTableCell(s) ? insertHardBreak(s, d) : false),
       splitListItem(N.list_item),
       enterAfterHeading,
+      enterAsLineBreak,
     ),
     Tab: chainCommands(tabInTable, sinkListItem(N.list_item), (s) => !!currentList(s), tabInText),
     'Shift-Tab': chainCommands(goToNextCell(-1), liftListItem(N.list_item), paragraphIndent(-1), () => true),

@@ -23,6 +23,8 @@ Edita tus notas de [Obsidian](https://obsidian.md) como lo harías en Word: con 
 
 Es lo que se ve en la animación del principio. Empieza un párrafo con `# `, `- `, `1. `, `> ` o `[ ] `, o termina de escribir `**negrita**`, `*cursiva*` o `[[nota]]`, y se convierte en formato. Con un solo deshacer se quita el formato y se conserva lo que escribiste. Escribe `[[` para elegir una nota o un título, o `#` para elegir una etiqueta.
 
+Como en Word, Intro crea un párrafo nuevo (con una línea en blanco entre ambos en el archivo) y Mayús+Intro un salto de línea dentro de él. Un ajuste (desactivado por defecto) los intercambia; el ajuste explica el inconveniente: el Markdown estándar, GitHub y los «Saltos de línea estrictos» de Obsidian unen esas líneas en una sola.
+
 ### Cinta de opciones
 
 ![Seleccionar texto, ponerlo en negrita, elegir un color de fuente y un resaltado, y luego recorrer las pestañas Insertar, Revisar y Vista](docs/images/ribbon.en.webp)
@@ -140,7 +142,7 @@ Es lo que se ve en la animación del principio. Empieza un párrafo con `# `, `-
 - **Barra lateral del esquema** y plegado de títulos.
 - **Incrustaciones**: las notas, títulos, audios, videos, PDF y enlaces de YouTube incrustados se muestran en su lugar. Las consultas de Dataview y los bloques de código de otros complementos se muestran como su resultado.
 - **Notas al pie**: inserta una nota al pie, pasa el ratón sobre su número para leerla y edita su texto sin tocar la sintaxis.
-- **Destacados** (incluidos los plegables), **listas de tareas** con estados personalizados como `[/]` y `[-]`, **etiquetas** y **bloques de código** con resaltado de sintaxis y números de línea opcionales.
+- **Destacados** (incluidos los plegables), **listas de tareas** con estados personalizados como `[/]` y `[-]`, **etiquetas** y **bloques de código** con resaltado de sintaxis y números de línea opcionales; haz clic en el nombre del lenguaje para elegirlo de una lista con búsqueda, o escribe cualquier otro.
 - **Marcas de formato** como `¶`, y una herramienta para limpiar caracteres invisibles o sueltos.
 - **Pega texto Markdown** y conviértelo en texto con formato en un solo paso.
 - **Gestión de conflictos de sincronización**: si una nota cambia en el disco mientras tienes cambios sin guardar, eliges qué versión conservar.

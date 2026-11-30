@@ -241,7 +241,7 @@ export class WordModeView extends TextFileView {
     this.findBar = new FindBar(this.findHost, { getView: () => this.pm, icon: iconOr, onChange: () => this.toolbar && this.toolbar.refresh() });
     this.bubble = bubblePlugin(this.bubbleContext());
     this.fold = foldPlugin({ icon: iconOr });
-    this.grips = tableGripsPlugin((v, kind, anchor) => { const r = anchor.getBoundingClientRect(); openTableMenu(this, kind, { x: r.left, y: r.bottom }); });
+    this.grips = tableGripsPlugin((v, kind, at) => openTableMenu(this, kind, { x: at.left, y: at.bottom }));
     Promise.resolve(loadPrism()).then((P: PrismLike) => {
       this.prism = P;
       if (this.pm) this.pm.dispatch(this.pm.state.tr.setMeta(codeKey, true));

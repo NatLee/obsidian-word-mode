@@ -112,6 +112,18 @@ function settingSections(settingTab: WordModeSettings): SettingSection[] {
         t('像 Word 一樣：游標在詞中間按粗體，整個詞會變粗體。關閉後只影響接下來輸入的文字。'), 'wordAtCursor'),
       toggleRow(t('輸入時自動套用格式'),
         t('段落開頭打「- 」「1. 」「# 」「> 」「[ ] 」會變成清單、編號、標題、引文、核取清單；打完 **粗體**、*斜體*、`程式碼`、[[筆記]] 也會直接變成格式。套用格式是獨立的一步：按一次 {k}（或緊接著按 Backspace）只取消格式，打的字還在。', { k: key('Mod+Z') }), 'autoFormat'),
+      // 預設關閉（跟 Word 一樣 Enter 分段）。打開時要讓使用者知道：段落內的換行在標準 Markdown 會併成同一行，
+      // Obsidian 開了「嚴格換行」（vault 設定 strictLineBreaks，非公開 API）時連自己的閱讀畫面都會併，那時說得更明白
+      toggleRow(t('Enter 只換行，Shift+Enter 才分段'),
+        t('一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。'),
+        'enterLineBreak', v => {
+          if (!v) return;
+          let strict = false;
+          try { strict = !!(p.app.vault.getConfig && p.app.vault.getConfig('strictLineBreaks')); } catch { strict = false; }
+          new Notice(strict
+            ? t('Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。')
+            : t('Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。'), 10000);
+        }),
       toggleRow(t('輸入 [[ 與 # 時顯示選單'),
         t('打 [[ 會列出筆記（[[筆記# 列出標題），打 # 會列出用過的標籤，用方向鍵與 Enter 選擇。'), 'autoComplete'),
       toggleRow(t('在段落開頭打 / 顯示插入選單'),

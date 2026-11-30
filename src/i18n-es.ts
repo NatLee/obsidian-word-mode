@@ -1353,4 +1353,10 @@ export default {
  "完整的工具列": "Barra completa",
  "開始打字": "Empezar a escribir",
  "返回表單": "Volver al formulario",
+ "搜尋或輸入語言…": "Buscar o escribir un lenguaje…",
+ "使用「{lang}」": "Usar «{lang}»",
+ "Enter 只換行，Shift+Enter 才分段": "Intro para salto de línea, Mayús+Intro para nuevo párrafo",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "En los párrafos normales, Intro solo pasa a la línea siguiente; Mayús+Intro o pulsar Intro dos veces crea un párrafo nuevo. Las listas, tablas y encabezados no cambian. Atención: este salto de línea es un solo carácter de nueva línea en el archivo. Obsidian lo muestra como salto de línea por defecto, pero el Markdown estándar une esas líneas en una sola, así que con la opción «Saltos de línea estrictos» (Strict line breaks) de Obsidian activada, o al ver la nota en otro sitio como GitHub, las líneas aparecen juntas. Desactivado, Intro crea un párrafo nuevo como en Word (una línea en blanco entre párrafos en el archivo).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "La opción «Saltos de línea estrictos» (Strict line breaks) de Obsidian está activada: las líneas creadas con Intro se unen en una sola en la vista de lectura. Para verlas bien, desactívala en Ajustes de Obsidian → Editor.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Las líneas creadas con Intro se ven bien en Obsidian, pero el Markdown estándar (GitHub, otros editores, «Saltos de línea estrictos» de Obsidian) las une en una sola línea.",
 };

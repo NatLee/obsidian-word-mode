@@ -1353,4 +1353,10 @@ export default {
  "完整的工具列": "完整的工具栏",
  "開始打字": "开始打字",
  "返回表單": "返回表单",
+ "搜尋或輸入語言…": "搜索或输入语言…",
+ "使用「{lang}」": "使用“{lang}”",
+ "Enter 只換行，Shift+Enter 才分段": "Enter 只换行，Shift+Enter 才分段",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "普通段落里按 Enter 只换到下一行，按 Shift+Enter 或连按两次 Enter 才分段；列表、表格、标题不受影响。注意：这种换行在文件里只是一个换行符，Obsidian 默认会显示成换行，但标准 Markdown 会把这几行合并成同一行，所以打开 Obsidian 的“严格换行”或在 GitHub 等其他地方查看这篇笔记时，这几行会连在一起。关闭时和 Word 一样，Enter 是新段落（文件里段落之间空一行）。",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "Obsidian 的“严格换行”目前是开启的：Enter 换的行在阅读视图会合并成同一行。要正常显示，请到 Obsidian 设置 → 编辑器关闭“严格换行”。",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Enter 换的行在 Obsidian 里正常显示；但标准 Markdown（GitHub、其他编辑器、Obsidian 的“严格换行”）会把这几行合并成同一行。",
 };

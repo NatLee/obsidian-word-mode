@@ -1353,4 +1353,10 @@ export default {
  "完整的工具列": "전체 도구 모음",
  "開始打字": "입력 시작",
  "返回表單": "양식으로 돌아가기",
+ "搜尋或輸入語言…": "언어 검색 또는 입력…",
+ "使用「{lang}」": "“{lang}” 사용",
+ "Enter 只換行，Shift+Enter 才分段": "Enter는 줄 바꿈, Shift+Enter는 새 단락",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "일반 단락에서 Enter는 다음 줄로만 넘어가고, Shift+Enter나 Enter를 두 번 누르면 단락이 나뉩니다. 목록, 표, 제목은 영향을 받지 않습니다. 주의: 이 줄 바꿈은 파일에 줄 바꿈 문자 하나로만 저장됩니다. Obsidian은 기본적으로 줄 바꿈으로 보여 주지만 표준 Markdown은 이 줄들을 한 줄로 합치므로, Obsidian의 \"엄격한 줄 바꿈\"(Strict line breaks)을 켜거나 GitHub 등 다른 곳에서 노트를 보면 줄이 이어져 보입니다. 끄면 Word처럼 Enter가 새 단락입니다(파일에서는 단락 사이에 빈 줄).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "Obsidian의 \"엄격한 줄 바꿈\"(Strict line breaks)이 켜져 있습니다. Enter로 바꾼 줄이 읽기 보기에서 한 줄로 합쳐집니다. 제대로 보려면 Obsidian 설정 → 편집기에서 \"엄격한 줄 바꿈\"을 끄세요.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Enter로 바꾼 줄은 Obsidian에서는 제대로 보이지만, 표준 Markdown(GitHub, 다른 편집기, Obsidian의 \"엄격한 줄 바꿈\")에서는 한 줄로 합쳐집니다.",
 };

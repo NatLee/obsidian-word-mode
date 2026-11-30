@@ -23,6 +23,8 @@ Chỉnh sửa ghi chú [Obsidian](https://obsidian.md) giống như trong Word: 
 
 Đây là tính năng trong hoạt ảnh ở đầu trang. Bắt đầu đoạn văn bằng `# `, `- `, `1. `, `> ` hoặc `[ ] `, hoặc gõ xong `**in đậm**`, `*in nghiêng*` hay `[[ghi chú]]`, và nội dung sẽ chuyển thành định dạng. Một lần hoàn tác sẽ bỏ định dạng và giữ lại chữ bạn đã gõ. Gõ `[[` để chọn ghi chú hoặc tiêu đề, hoặc `#` để chọn thẻ.
 
+Giống Word, Enter tạo đoạn mới (trong tệp các đoạn cách nhau một dòng trống) và Shift+Enter xuống dòng trong đoạn. Có thể đổi chỗ hai phím trong cài đặt (mặc định tắt); cài đặt có giải thích điều cần lưu ý: Markdown chuẩn, GitHub và "Strict line breaks" của Obsidian nối các dòng như vậy thành một.
+
 ### Thanh công cụ dải băng
 
 ![Chọn văn bản, in đậm, chọn màu chữ và màu tô sáng, rồi xem qua các tab Chèn, Xem lại và Xem](docs/images/ribbon.en.webp)
@@ -140,7 +142,7 @@ Chỉnh sửa ghi chú [Obsidian](https://obsidian.md) giống như trong Word: 
 - **Thanh bên dàn ý** và thu gọn tiêu đề.
 - **Nhúng**: ghi chú, tiêu đề, âm thanh, video, PDF và liên kết YouTube được nhúng sẽ hiển thị ngay tại chỗ. Truy vấn Dataview và khối mã của các plugin khác được hiển thị thành kết quả.
 - **Chú thích cuối trang**: chèn chú thích cuối trang, di chuột lên số của nó để đọc, và sửa nội dung mà không cần đụng đến cú pháp.
-- **Callout** (kể cả loại thu gọn được), **danh sách việc cần làm** với trạng thái tùy chỉnh như `[/]` và `[-]`, **thẻ**, và **khối mã** có tô màu cú pháp và tùy chọn hiện số dòng.
+- **Callout** (kể cả loại thu gọn được), **danh sách việc cần làm** với trạng thái tùy chỉnh như `[/]` và `[-]`, **thẻ**, và **khối mã** có tô màu cú pháp và tùy chọn hiện số dòng; bấm tên ngôn ngữ để chọn từ danh sách có tìm kiếm, hoặc gõ ngôn ngữ khác.
 - **Dấu định dạng** như `¶`, cùng công cụ dọn các ký tự vô hình hoặc ký tự lạc chỗ.
 - **Dán văn bản Markdown** và chuyển nó thành văn bản có định dạng chỉ trong một bước.
 - **Xử lý xung đột đồng bộ**: nếu ghi chú thay đổi trên ổ đĩa trong khi bạn có chỉnh sửa chưa lưu, bạn sẽ chọn giữ phiên bản nào.

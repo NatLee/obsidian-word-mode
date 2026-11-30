@@ -21,6 +21,8 @@ Edit your [Obsidian](https://obsidian.md) notes the way you would in Word: a rib
 
 Shown in the animation at the top. Start a paragraph with `# `, `- `, `1. `, `> `, or `[ ] `, or finish `**bold**`, `*italic*`, or `[[note]]`, and it turns into formatting. One undo removes the formatting and keeps what you typed. Type `[[` to pick a note or heading, or `#` to pick a tag.
 
+Like Word, Enter starts a new paragraph (saved with a blank line in between) and Shift+Enter a line break inside it. A setting (off by default) swaps them; the setting explains the catch: standard Markdown, GitHub and Obsidian's "Strict line breaks" join such lines into one.
+
 ### Ribbon toolbar
 
 ![Selecting text, making it bold, choosing a font color and a highlight, and then looking through the Insert, Review, and View tabs](docs/images/ribbon.en.webp)
@@ -138,7 +140,7 @@ Shown in the animation at the top. Start a paragraph with `# `, `- `, `1. `, `> 
 - **Outline sidebar** and heading folding.
 - **Embeds**: embedded notes, headings, audio, video, PDFs, and YouTube links are shown in place. Dataview queries and code blocks from other plugins are shown as their results.
 - **Footnotes**: insert a footnote, hover over its number to read it, and edit its text without touching the syntax.
-- **Callouts** (including foldable ones), **task lists** with custom statuses such as `[/]` and `[-]`, **tags**, and **code blocks** with syntax highlighting and optional line numbers.
+- **Callouts** (including foldable ones), **task lists** with custom statuses such as `[/]` and `[-]`, **tags**, and **code blocks** with syntax highlighting and optional line numbers; click the language name to pick from a searchable list, or type any other language.
 - **Formatting marks** such as `¶`, and a cleanup tool for invisible or stray characters.
 - **Paste Markdown text** and convert it to formatted text in one step.
 - **Sync conflict handling**: if a note changes on disk while you have unsaved edits, you choose which version to keep.

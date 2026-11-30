@@ -19,8 +19,8 @@ const N = schema.nodes;
 // 把手的種類：整列、整欄
 export type GripKind = 'row' | 'col';
 
-// 按下把手、選好整列或整欄之後要做的事（開選單）；anchor 是把手本身，選單開在它旁邊
-export type OpenGripMenu = (view: EditorView, kind: GripKind, anchor: HTMLElement) => void;
+// 按下把手、選好整列或整欄之後要做的事（開選單）；at 是把手在畫面上的位置（選取之前量的），選單開在它旁邊
+export type OpenGripMenu = (view: EditorView, kind: GripKind, at: { left: number; bottom: number }) => void;
 
 export const tableGripsKey = new PluginKey('wmTableGrips');
 
@@ -85,9 +85,12 @@ function grip(pos: number, kind: GripKind, index: number, state: GripState, open
       // 把手放在儲存格的段落前面，往前一個位置就是儲存格的開頭
       const $cell = view.state.doc.resolve(at - 1);
       if (!$cell.nodeAfter || ($cell.nodeAfter.type !== N.table_cell && $cell.nodeAfter.type !== N.table_header)) return;
+      // 位置要在選取之前量：選取後把手的狀態變了（key 不同），這顆把手會被換成新的、離開畫面，
+      // 再量就是 (0, 0)，選單會跑到視窗左上角
+      const r = b.getBoundingClientRect();
       view.dispatch(view.state.tr.setSelection(kind === 'row' ? CellSelection.rowSelection($cell) : CellSelection.colSelection($cell)));
       view.focus();
-      open(view, kind, b);
+      open(view, kind, { left: r.left, bottom: r.bottom });
     });
     return b;
   }, {
