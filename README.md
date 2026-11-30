@@ -21,6 +21,8 @@ Edit your [Obsidian](https://obsidian.md) notes the way you would in Word: a rib
 
 Shown in the animation at the top. Start a paragraph with `# `, `- `, `1. `, `> `, or `[ ] `, or finish `**bold**`, `*italic*`, or `[[note]]`, and it turns into formatting. One undo removes the formatting and keeps what you typed. Type `[[` to pick a note or heading, or `#` to pick a tag.
 
+Like Word, Enter starts a new paragraph (saved with a blank line in between) and Shift+Enter a line break inside it. A setting (off by default) swaps them; the setting explains the catch: standard Markdown, GitHub and Obsidian's "Strict line breaks" join such lines into one.
+
 ### Ribbon toolbar
 
 ![Selecting text, making it bold, choosing a font color and a highlight, and then looking through the Insert, Review, and View tabs](docs/images/ribbon.en.webp)

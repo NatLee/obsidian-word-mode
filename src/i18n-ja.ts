@@ -1355,4 +1355,8 @@ export default {
  "返回表單": "フォームに戻る",
  "搜尋或輸入語言…": "言語を検索または入力…",
  "使用「{lang}」": "「{lang}」を使う",
+ "Enter 只換行，Shift+Enter 才分段": "Enter で改行、Shift+Enter で段落を分ける",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "通常の段落では Enter で次の行に移るだけで、Shift+Enter か Enter を 2 回押すと段落が分かれます。リスト、表、見出しは変わりません。注意：この改行はファイル上では改行文字 1 つです。Obsidian は既定で改行として表示しますが、標準の Markdown ではこれらの行が 1 行につながるため、Obsidian の「厳密な改行」(Strict line breaks) をオンにしたときや、GitHub などほかの場所でノートを見たときは行がつながって表示されます。オフのときは Word と同じく Enter で新しい段落になります（ファイルでは段落の間に空行が入ります）。",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "Obsidian の「厳密な改行」(Strict line breaks) がオンになっています。Enter で入れた改行は閲覧ビューで 1 行につながります。正しく表示するには、Obsidian の設定 → エディタで「厳密な改行」をオフにしてください。",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Enter で入れた改行は Obsidian では正しく表示されますが、標準の Markdown（GitHub、ほかのエディタ、Obsidian の「厳密な改行」）では 1 行につながります。",
 };

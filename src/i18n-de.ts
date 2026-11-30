@@ -1355,4 +1355,8 @@ export default {
  "返回表單": "Zurück zum Formular",
  "搜尋或輸入語言…": "Sprache suchen oder eingeben…",
  "使用「{lang}」": "„{lang}“ verwenden",
+ "Enter 只換行，Shift+Enter 才分段": "Eingabe für Zeilenumbruch, Umschalt+Eingabe für neuen Absatz",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "In normalen Absätzen springt die Eingabetaste nur in die nächste Zeile; Umschalt+Eingabe oder zweimal Eingabe beginnt einen neuen Absatz. Listen, Tabellen und Überschriften bleiben unverändert. Hinweis: Ein solcher Umbruch ist in der Datei nur ein einzelnes Zeilenende. Obsidian zeigt ihn standardmäßig als Umbruch, aber Standard-Markdown fügt diese Zeilen zu einer zusammen – mit Obsidians Option „Strikte Zeilenumbrüche“ (Strict line breaks) oder beim Ansehen der Notiz anderswo, etwa auf GitHub, laufen die Zeilen ineinander. Ausgeschaltet beginnt die Eingabetaste wie in Word einen neuen Absatz (in der Datei eine Leerzeile zwischen Absätzen).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "Obsidians „Strikte Zeilenumbrüche“ (Strict line breaks) ist eingeschaltet: Mit Eingabe erzeugte Zeilen werden in der Leseansicht zu einer zusammengefügt. Zum korrekten Anzeigen in den Obsidian-Einstellungen → Editor ausschalten.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Mit Eingabe erzeugte Zeilen werden in Obsidian richtig angezeigt, aber Standard-Markdown (GitHub, andere Editoren, Obsidians „Strikte Zeilenumbrüche“) fügt sie zu einer Zeile zusammen.",
 };

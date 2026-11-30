@@ -23,6 +23,8 @@ Bearbeiten Sie Ihre [Obsidian](https://obsidian.md)-Notizen wie in Word: mit Men
 
 Zu sehen in der Animation oben. Beginnen Sie einen Absatz mit `# `, `- `, `1. `, `> ` oder `[ ] ` oder schließen Sie `**fett**`, `*kursiv*` oder `[[Notiz]]` ab, und es wird zu Formatierung. Ein einziges Rückgängig entfernt die Formatierung und behält den getippten Text. Tippen Sie `[[`, um eine Notiz oder Überschrift auszuwählen, oder `#`, um einen Tag auszuwählen.
 
+Wie in Word beginnt die Eingabetaste einen neuen Absatz (in der Datei mit einer Leerzeile dazwischen) und Umschalt+Eingabe einen Zeilenumbruch darin. Eine Einstellung (standardmäßig aus) tauscht beides; sie erklärt den Haken: Standard-Markdown, GitHub und Obsidians „Strikte Zeilenumbrüche“ fügen solche Zeilen zu einer zusammen.
+
 ### Menüband
 
 ![Text markieren, fett formatieren, eine Schriftfarbe und eine Hervorhebung wählen und dann die Registerkarten Einfügen, Überprüfen und Ansicht durchsehen](docs/images/ribbon.en.webp)

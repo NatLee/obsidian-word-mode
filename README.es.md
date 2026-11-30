@@ -23,6 +23,8 @@ Edita tus notas de [Obsidian](https://obsidian.md) como lo harías en Word: con 
 
 Es lo que se ve en la animación del principio. Empieza un párrafo con `# `, `- `, `1. `, `> ` o `[ ] `, o termina de escribir `**negrita**`, `*cursiva*` o `[[nota]]`, y se convierte en formato. Con un solo deshacer se quita el formato y se conserva lo que escribiste. Escribe `[[` para elegir una nota o un título, o `#` para elegir una etiqueta.
 
+Como en Word, Intro crea un párrafo nuevo (con una línea en blanco entre ambos en el archivo) y Mayús+Intro un salto de línea dentro de él. Un ajuste (desactivado por defecto) los intercambia; el ajuste explica el inconveniente: el Markdown estándar, GitHub y los «Saltos de línea estrictos» de Obsidian unen esas líneas en una sola.
+
 ### Cinta de opciones
 
 ![Seleccionar texto, ponerlo en negrita, elegir un color de fuente y un resaltado, y luego recorrer las pestañas Insertar, Revisar y Vista](docs/images/ribbon.en.webp)

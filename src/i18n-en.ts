@@ -1355,4 +1355,8 @@ export default {
  "返回表單": "Back to form",
  "搜尋或輸入語言…": "Search or type a language…",
  "使用「{lang}」": "Use “{lang}”",
+ "Enter 只換行，Shift+Enter 才分段": "Enter starts a new line, Shift+Enter a new paragraph",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "In ordinary paragraphs, Enter only moves to the next line; Shift+Enter or pressing Enter twice starts a new paragraph. Lists, tables and headings are not affected. Note: such a line break is a single newline in the file. Obsidian shows it as a line break by default, but standard Markdown joins these lines into one, so with Obsidian's \"Strict line breaks\" on, or when the note is viewed elsewhere such as GitHub, the lines run together. When off, Enter starts a new paragraph like in Word (a blank line between paragraphs in the file).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "Obsidian's \"Strict line breaks\" is on: lines from Enter are joined into one in reading view. To show them as separate lines, turn off \"Strict line breaks\" in Obsidian settings → Editor.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Lines from Enter show correctly in Obsidian, but standard Markdown (GitHub, other editors, Obsidian's \"Strict line breaks\") joins them into one line.",
 };

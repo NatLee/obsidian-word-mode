@@ -1355,4 +1355,8 @@ export default {
  "返回表單": "Retour au formulaire",
  "搜尋或輸入語言…": "Rechercher ou saisir un langage…",
  "使用「{lang}」": "Utiliser « {lang} »",
+ "Enter 只換行，Shift+Enter 才分段": "Entrée pour un saut de ligne, Maj+Entrée pour un paragraphe",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "Dans les paragraphes ordinaires, Entrée passe seulement à la ligne ; Maj+Entrée ou deux appuis sur Entrée créent un nouveau paragraphe. Les listes, tableaux et titres ne changent pas. Attention : ce saut de ligne n'est qu'un caractère de retour à la ligne dans le fichier. Obsidian l'affiche comme un saut de ligne par défaut, mais le Markdown standard réunit ces lignes en une seule : avec l'option « Sauts de ligne stricts » (Strict line breaks) d'Obsidian activée, ou en lisant la note ailleurs comme sur GitHub, les lignes se suivent. Désactivé, Entrée crée un nouveau paragraphe comme dans Word (une ligne vide entre les paragraphes dans le fichier).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "L'option « Sauts de ligne stricts » (Strict line breaks) d'Obsidian est activée : les lignes créées avec Entrée sont réunies en une seule en mode lecture. Pour les afficher correctement, désactivez-la dans Paramètres d'Obsidian → Éditeur.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Les lignes créées avec Entrée s'affichent correctement dans Obsidian, mais le Markdown standard (GitHub, autres éditeurs, « Sauts de ligne stricts » d'Obsidian) les réunit en une seule ligne.",
 };

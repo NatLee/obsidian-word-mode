@@ -408,6 +408,35 @@ const select = (state, text, len = text.length) => { const p = posOf(state.doc, 
   check('語言搜尋：找不到時是空的', ids('kotlin').length === 0);
 }
 
+{
+  // 設定「Enter 只換行」：一般段落裡 Enter 是段落內換行、Shift+Enter 分段；預設關閉時跟 Word 一樣
+  const keys = C.buildKeymap();
+  const press = (md, at, k) => {
+    const { doc } = c.parse(md);
+    let st = EditorState.create({ doc });
+    st = st.apply(st.tr.setSelection(TextSelection.create(st.doc, at(st.doc))));
+    const run = (name) => {
+      let done = false;
+      const f = keys[name] || (name === 'Enter' ? C.baseKeymap.Enter : null);
+      if (f && f(st, tr => { st = st.apply(tr); done = true; })) return;
+      if (!done && name === 'Enter') C.baseKeymap.Enter(st, tr => { st = st.apply(tr); });
+    };
+    for (const name of k) run(name);
+    return st.doc;
+  };
+  const endOf = n => d => { let p = 0; d.forEach((b, off, i) => { if (i === n) p = off + b.nodeSize - 1; }); return p; };
+  const shape = d => { const out = []; d.forEach(b => out.push(b.type.name + ':' + (b.type.name === 'paragraph' ? b.content.content.map(x => x.isText ? x.text : '|').join('') : ''))); return out.join(' '); };
+  C.options.enterLineBreak = false;
+  check('Enter 只換行（關閉）：Enter 分段', shape(press('ab\n', endOf(0), ['Enter'])) === 'paragraph:ab paragraph:', shape(press('ab\n', endOf(0), ['Enter'])));
+  C.options.enterLineBreak = true;
+  check('Enter 只換行（打開）：Enter 是段落內的換行', shape(press('ab\n', endOf(0), ['Enter'])) === 'paragraph:ab|', shape(press('ab\n', endOf(0), ['Enter'])));
+  check('Enter 只換行：連按兩次 Enter 變成新段落', shape(press('ab\n', endOf(0), ['Enter', 'Enter'])) === 'paragraph:ab paragraph:', shape(press('ab\n', endOf(0), ['Enter', 'Enter'])));
+  check('Enter 只換行：Shift+Enter 分段', shape(press('ab\n', endOf(0), ['Shift-Enter'])) === 'paragraph:ab paragraph:', shape(press('ab\n', endOf(0), ['Shift-Enter'])));
+  const li = shape(press('- ab\n', d => d.firstChild.nodeSize - 3, ['Enter']));
+  check('Enter 只換行：清單裡 Enter 仍是下一項', /^bullet_list:/.test(li) && press('- ab\n', d => d.firstChild.nodeSize - 3, ['Enter']).firstChild.childCount === 2, li);
+  check('Enter 只換行：標題行尾 Enter 仍是新段落', shape(press('# ab\n', endOf(0), ['Enter'])) === 'heading: paragraph:', shape(press('# ab\n', endOf(0), ['Enter'])));
+  C.options.enterLineBreak = false;
+}
 
 if (failed) { console.log(`\n${failed} 項失敗`); process.exit(1); }
 console.log('\nALL PASS');

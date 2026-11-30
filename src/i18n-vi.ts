@@ -1355,4 +1355,8 @@ export default {
  "返回表單": "Quay lại biểu mẫu",
  "搜尋或輸入語言…": "Tìm hoặc nhập ngôn ngữ…",
  "使用「{lang}」": "Dùng “{lang}”",
+ "Enter 只換行，Shift+Enter 才分段": "Enter xuống dòng, Shift+Enter tạo đoạn mới",
+ "一般段落裡按 Enter 只換到下一行，按 Shift+Enter 或連按兩次 Enter 才分段；清單、表格、標題不受影響。注意：這種換行在檔案裡只是一個換行字元，Obsidian 預設會顯示成換行，但標準 Markdown 會把這幾行併成同一行，所以打開 Obsidian 的「嚴格換行」或在 GitHub 等其他地方看這份筆記時，這幾行會連在一起。關閉時跟 Word 一樣，Enter 是新段落（檔案裡段落之間空一行）。": "Trong đoạn văn thường, Enter chỉ xuống dòng; Shift+Enter hoặc nhấn Enter hai lần mới tạo đoạn mới. Danh sách, bảng và tiêu đề không bị ảnh hưởng. Lưu ý: kiểu xuống dòng này chỉ là một ký tự xuống dòng trong tệp. Obsidian mặc định hiển thị nó là xuống dòng, nhưng Markdown chuẩn sẽ nối các dòng này thành một, nên khi bật \"Strict line breaks\" của Obsidian hoặc xem ghi chú ở nơi khác như GitHub, các dòng sẽ dính liền. Khi tắt, Enter tạo đoạn mới như Word (trong tệp các đoạn cách nhau một dòng trống).",
+ "Obsidian 的「嚴格換行」目前是開的：Enter 換的行在閱讀畫面會併成同一行。要正常顯示，請到 Obsidian 設定 → 編輯器關閉「嚴格換行」。": "\"Strict line breaks\" của Obsidian đang bật: các dòng tạo bằng Enter bị nối thành một trong chế độ đọc. Để hiển thị đúng, hãy tắt \"Strict line breaks\" trong Cài đặt Obsidian → Trình soạn thảo.",
+ "Enter 換的行在 Obsidian 裡正常顯示；但標準 Markdown（GitHub、其他編輯器、Obsidian 的「嚴格換行」）會把這幾行併成同一行。": "Các dòng tạo bằng Enter hiển thị đúng trong Obsidian, nhưng Markdown chuẩn (GitHub, trình soạn thảo khác, \"Strict line breaks\" của Obsidian) sẽ nối chúng thành một dòng.",
 };

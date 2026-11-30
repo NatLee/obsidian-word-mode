@@ -23,6 +23,8 @@ Modifiez vos notes [Obsidian](https://obsidian.md) comme dans Word : un ruban, d
 
 C'est ce que montre l'animation du haut. Commencez un paragraphe par `# `, `- `, `1. `, `> ` ou `[ ] `, ou terminez `**gras**`, `*italique*` ou `[[note]]`, et le texte se transforme en mise en forme. Une seule annulation retire la mise en forme et garde ce que vous avez tapé. Tapez `[[` pour choisir une note ou un titre, ou `#` pour choisir une étiquette.
 
+Comme dans Word, Entrée crée un nouveau paragraphe (une ligne vide entre les deux dans le fichier) et Maj+Entrée un saut de ligne à l'intérieur. Un réglage (désactivé par défaut) les inverse ; il explique le piège : le Markdown standard, GitHub et l'option « Sauts de ligne stricts » d'Obsidian réunissent ces lignes en une seule.
+
 ### Ruban
 
 ![Sélection d'un texte, mise en gras, choix d'une couleur de police et d'un surlignage, puis tour des onglets Insérer, Révision et Affichage](docs/images/ribbon.en.webp)

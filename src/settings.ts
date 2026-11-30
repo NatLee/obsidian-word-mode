@@ -31,6 +31,8 @@ export interface Settings {
   ctrlE: boolean;
   wordAtCursor: boolean;
   autoFormat: boolean;
+  // 一般段落裡 Enter 只換行（段落內的換行）、Shift+Enter 才分段；預設跟 Word 一樣 Enter 分段
+  enterLineBreak: boolean;
   autoComplete: boolean;
   // 在段落開頭打 / 跳出插入選單
   slashMenu: boolean;
@@ -161,6 +163,7 @@ export const DEFAULTS: Settings = {
   ctrlE: true,
   wordAtCursor: true,
   autoFormat: true,
+  enterLineBreak: false,
   autoComplete: true,
   // 預設關閉：這個外掛的定位是照 Word 的方式操作（功能區），斜線選單是另一種習慣，想用的人自己開
   slashMenu: false,

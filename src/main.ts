@@ -419,6 +419,7 @@ export default class WordModePlugin extends Plugin {
 
   applyOptions(): void {
     cmdOptions.wordAtCursor = this.settings.wordAtCursor !== false;
+    cmdOptions.enterLineBreak = !!this.settings.enterLineBreak;
     autoformatOptions.enabled = this.settings.autoFormat !== false;
     // 手機工具列的高度（設定 barSize）：寫在 body 上，Word 模式、Markdown／閱讀模式的工具列與設定頁的預覽一起用（樣式表的 --wm-bar-size）。
     // 預設值不寫，樣式表的 var(--wm-bar-size, 44px) 就是預設

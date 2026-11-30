@@ -23,6 +23,8 @@ Chỉnh sửa ghi chú [Obsidian](https://obsidian.md) giống như trong Word: 
 
 Đây là tính năng trong hoạt ảnh ở đầu trang. Bắt đầu đoạn văn bằng `# `, `- `, `1. `, `> ` hoặc `[ ] `, hoặc gõ xong `**in đậm**`, `*in nghiêng*` hay `[[ghi chú]]`, và nội dung sẽ chuyển thành định dạng. Một lần hoàn tác sẽ bỏ định dạng và giữ lại chữ bạn đã gõ. Gõ `[[` để chọn ghi chú hoặc tiêu đề, hoặc `#` để chọn thẻ.
 
+Giống Word, Enter tạo đoạn mới (trong tệp các đoạn cách nhau một dòng trống) và Shift+Enter xuống dòng trong đoạn. Có thể đổi chỗ hai phím trong cài đặt (mặc định tắt); cài đặt có giải thích điều cần lưu ý: Markdown chuẩn, GitHub và "Strict line breaks" của Obsidian nối các dòng như vậy thành một.
+
 ### Thanh công cụ dải băng
 
 ![Chọn văn bản, in đậm, chọn màu chữ và màu tô sáng, rồi xem qua các tab Chèn, Xem lại và Xem](docs/images/ribbon.en.webp)
