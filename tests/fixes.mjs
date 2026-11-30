@@ -398,5 +398,16 @@ const select = (state, text, len = text.length) => { const p = posOf(state.doc, 
   check('工具列高度：超出範圍收回 36～56、取 2 的倍數', barSize(10) === 36 && barSize(99) === 56 && barSize(47) === 48, [barSize(10), barSize(99), barSize(47)].join());
 }
 
+{
+  // 程式碼區塊的語言選單：搜尋名稱、存檔寫法、別名；完全相同 > 開頭相同 > 包含
+  const ids = q => C.matchCodeLanguages(q).map(l => l[0]);
+  check('語言搜尋：沒打字列出全部', ids('').length === C.CODE_LANGUAGES.length);
+  check('語言搜尋：別名 py、sh、yml、c#', ids('py')[0] === 'python' && ids('sh')[0] === 'bash' && ids('yml')[0] === 'yaml' && ids('c#')[0] === 'csharp', [ids('py'), ids('sh'), ids('c#')].join(' / '));
+  check('語言搜尋：完全相同的排在開頭相同的前面（c 在 css、cpp 前面）', ids('c')[0] === 'c' && ids('c').includes('css'), ids('c').join());
+  check('語言搜尋：純文字用翻譯後的名稱也找得到', C.matchCodeLanguages('plain', undefined, l => (l[0] ? l[1] : 'Plain text'))[0][0] === '');
+  check('語言搜尋：找不到時是空的', ids('kotlin').length === 0);
+}
+
+
 if (failed) { console.log(`\n${failed} 項失敗`); process.exit(1); }
 console.log('\nALL PASS');

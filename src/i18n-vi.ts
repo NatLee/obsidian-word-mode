@@ -1353,4 +1353,6 @@ export default {
  "完整的工具列": "Thanh công cụ đầy đủ",
  "開始打字": "Bắt đầu gõ",
  "返回表單": "Quay lại biểu mẫu",
+ "搜尋或輸入語言…": "Tìm hoặc nhập ngôn ngữ…",
+ "使用「{lang}」": "Dùng “{lang}”",
 };

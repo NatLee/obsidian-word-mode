@@ -140,7 +140,7 @@ Chỉnh sửa ghi chú [Obsidian](https://obsidian.md) giống như trong Word: 
 - **Thanh bên dàn ý** và thu gọn tiêu đề.
 - **Nhúng**: ghi chú, tiêu đề, âm thanh, video, PDF và liên kết YouTube được nhúng sẽ hiển thị ngay tại chỗ. Truy vấn Dataview và khối mã của các plugin khác được hiển thị thành kết quả.
 - **Chú thích cuối trang**: chèn chú thích cuối trang, di chuột lên số của nó để đọc, và sửa nội dung mà không cần đụng đến cú pháp.
-- **Callout** (kể cả loại thu gọn được), **danh sách việc cần làm** với trạng thái tùy chỉnh như `[/]` và `[-]`, **thẻ**, và **khối mã** có tô màu cú pháp và tùy chọn hiện số dòng.
+- **Callout** (kể cả loại thu gọn được), **danh sách việc cần làm** với trạng thái tùy chỉnh như `[/]` và `[-]`, **thẻ**, và **khối mã** có tô màu cú pháp và tùy chọn hiện số dòng; bấm tên ngôn ngữ để chọn từ danh sách có tìm kiếm, hoặc gõ ngôn ngữ khác.
 - **Dấu định dạng** như `¶`, cùng công cụ dọn các ký tự vô hình hoặc ký tự lạc chỗ.
 - **Dán văn bản Markdown** và chuyển nó thành văn bản có định dạng chỉ trong một bước.
 - **Xử lý xung đột đồng bộ**: nếu ghi chú thay đổi trên ổ đĩa trong khi bạn có chỉnh sửa chưa lưu, bạn sẽ chọn giữ phiên bản nào.

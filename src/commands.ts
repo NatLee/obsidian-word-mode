@@ -253,6 +253,27 @@ export const CODE_LANGUAGES: CodeLanguage[] = [
   ['mermaid', 'Mermaid'], ['dataview', 'Dataview'],
 ];
 
+// 語言常見的別名（筆記裡常直接寫縮寫）：在語言選單裡打這些字也找得到
+const CODE_LANGUAGE_ALIASES: Record<string, string[]> = {
+  python: ['py'], javascript: ['js', 'node'], typescript: ['ts'], bash: ['sh', 'shell', 'zsh'], powershell: ['ps1', 'pwsh'],
+  yaml: ['yml'], markdown: ['md'], cpp: ['c++', 'cc', 'hpp'], csharp: ['cs', 'c#'], go: ['golang'], rust: ['rs'],
+  dockerfile: ['docker'], '': ['text', 'txt', 'plain'],
+};
+
+// 語言選單的搜尋：名稱、存檔的寫法或別名裡有這段字就算；完全相同的排最前面，其次是開頭相同的。
+// label 是 lang 為空字串時的介面文字（已翻譯的「純文字」），翻譯後的名稱也要找得到
+export function matchCodeLanguages(query: string, list: CodeLanguage[] = CODE_LANGUAGES, label: (l: CodeLanguage) => string = l => l[1]): CodeLanguage[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return list.slice();
+  const rank = (l: CodeLanguage): number => {
+    const words = [l[0], label(l).toLowerCase(), ...(CODE_LANGUAGE_ALIASES[l[0]] || [])].filter(Boolean);
+    if (words.some(w => w === q)) return 0;
+    if (words.some(w => w.startsWith(q))) return 1;
+    return words.some(w => w.includes(q)) ? 2 : -1;
+  };
+  return list.map((l, i) => ({ l, r: rank(l), i })).filter(x => x.r >= 0).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.l);
+}
+
 // 選取範圍裡的段落是否只有純文字（轉成程式碼不會遺失連結、圖片、格式）
 function plainSelection(state: EditorState): boolean {
   let ok = true;

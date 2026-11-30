@@ -1353,4 +1353,6 @@ export default {
  "完整的工具列": "Full toolbar",
  "開始打字": "Start typing",
  "返回表單": "Back to form",
+ "搜尋或輸入語言…": "Search or type a language…",
+ "使用「{lang}」": "Use “{lang}”",
 };

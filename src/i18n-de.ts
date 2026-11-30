@@ -1353,4 +1353,6 @@ export default {
  "完整的工具列": "Vollständige Werkzeugleiste",
  "開始打字": "Schreiben beginnen",
  "返回表單": "Zurück zum Formular",
+ "搜尋或輸入語言…": "Sprache suchen oder eingeben…",
+ "使用「{lang}」": "„{lang}“ verwenden",
 };

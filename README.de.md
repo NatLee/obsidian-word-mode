@@ -140,7 +140,7 @@ Zu sehen in der Animation oben. Beginnen Sie einen Absatz mit `# `, `- `, `1. `,
 - **Gliederungs-Seitenleiste** und einklappbare Überschriften.
 - **Einbettungen**: Eingebettete Notizen, Überschriften, Audio, Video, PDFs und YouTube-Links werden an Ort und Stelle angezeigt. Dataview-Abfragen und Codeblöcke anderer Plugins werden als ihre Ergebnisse angezeigt.
 - **Fußnoten**: Fügen Sie eine Fußnote ein, lesen Sie sie beim Überfahren ihrer Nummer und bearbeiten Sie ihren Text, ohne die Syntax anzufassen.
-- **Callouts** (auch einklappbare), **Aufgabenlisten** mit eigenen Status wie `[/]` und `[-]`, **Tags** und **Codeblöcke** mit Syntaxhervorhebung und optionalen Zeilennummern.
+- **Callouts** (auch einklappbare), **Aufgabenlisten** mit eigenen Status wie `[/]` und `[-]`, **Tags** und **Codeblöcke** mit Syntaxhervorhebung und optionalen Zeilennummern; ein Klick auf den Sprachnamen öffnet eine durchsuchbare Liste, andere Sprachen lassen sich direkt eintippen.
 - **Formatierungszeichen** wie `¶` und ein Werkzeug zum Bereinigen unsichtbarer oder verirrter Zeichen.
 - **Markdown-Text einfügen** und in einem Schritt in formatierten Text umwandeln.
 - **Umgang mit Synchronisierungskonflikten**: Ändert sich eine Notiz auf der Festplatte, während Sie ungespeicherte Änderungen haben, entscheiden Sie, welche Version behalten wird.

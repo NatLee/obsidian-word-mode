@@ -140,7 +140,7 @@ Es lo que se ve en la animación del principio. Empieza un párrafo con `# `, `-
 - **Barra lateral del esquema** y plegado de títulos.
 - **Incrustaciones**: las notas, títulos, audios, videos, PDF y enlaces de YouTube incrustados se muestran en su lugar. Las consultas de Dataview y los bloques de código de otros complementos se muestran como su resultado.
 - **Notas al pie**: inserta una nota al pie, pasa el ratón sobre su número para leerla y edita su texto sin tocar la sintaxis.
-- **Destacados** (incluidos los plegables), **listas de tareas** con estados personalizados como `[/]` y `[-]`, **etiquetas** y **bloques de código** con resaltado de sintaxis y números de línea opcionales.
+- **Destacados** (incluidos los plegables), **listas de tareas** con estados personalizados como `[/]` y `[-]`, **etiquetas** y **bloques de código** con resaltado de sintaxis y números de línea opcionales; haz clic en el nombre del lenguaje para elegirlo de una lista con búsqueda, o escribe cualquier otro.
 - **Marcas de formato** como `¶`, y una herramienta para limpiar caracteres invisibles o sueltos.
 - **Pega texto Markdown** y conviértelo en texto con formato en un solo paso.
 - **Gestión de conflictos de sincronización**: si una nota cambia en el disco mientras tienes cambios sin guardar, eliges qué versión conservar.

@@ -140,7 +140,7 @@ C'est ce que montre l'animation du haut. Commencez un paragraphe par `# `, `- `,
 - **Barre latérale du plan** et repli des titres.
 - **Intégrations** : les notes, titres, fichiers audio, vidéos, PDF et liens YouTube intégrés s'affichent sur place. Les requêtes Dataview et les blocs de code d'autres plugins s'affichent sous forme de résultats.
 - **Notes de bas de page** : insérez une note de bas de page, survolez son numéro pour la lire et modifiez son texte sans toucher à la syntaxe.
-- **Encadrés** (y compris repliables), **listes de tâches** avec des statuts personnalisés comme `[/]` et `[-]`, **étiquettes** et **blocs de code** avec coloration syntaxique et numéros de ligne en option.
+- **Encadrés** (y compris repliables), **listes de tâches** avec des statuts personnalisés comme `[/]` et `[-]`, **étiquettes** et **blocs de code** avec coloration syntaxique et numéros de ligne en option ; cliquez sur le nom du langage pour le choisir dans une liste avec recherche, ou tapez-en un autre.
 - **Marques de mise en forme** comme `¶`, et un outil de nettoyage des caractères invisibles ou parasites.
 - **Collez du texte Markdown** et convertissez-le en texte mis en forme en une étape.
 - **Gestion des conflits de synchronisation** : si une note change sur le disque alors que vous avez des modifications non enregistrées, vous choisissez la version à garder.

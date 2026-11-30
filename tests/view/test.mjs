@@ -727,7 +727,32 @@ assert(view.getViewData().includes('```python\ndef f(): pass\n```'), '插入指�
 await new Promise(r => setTimeout(r, 0));
 pc.dispatch(pc.state.tr.setMeta(B.MARKS.marksKey, {}));
 assert(pc.dom.querySelector('pre.wm-code .token.keyword'), '程式碼語法上色（Prism）');
-assert(pc.dom.querySelector('.wm-code-head select').value === 'python', '程式碼區塊顯示語言選單');
+const langBtn = () => pc.dom.querySelector('.wm-code-head button.wm-code-lang');
+assert(langBtn() && langBtn().dataset.lang === 'python' && langBtn().textContent.includes('Python'), '程式碼區塊右上角顯示語言名稱');
+// 語言選單：搜尋框加清單；打字篩選（認得別名），Enter 選反白的那一個
+const picker = () => document.querySelector('.wm-popup.wm-langpick');
+const pickKey = k => picker().dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+const pickType = v => { const i = picker().querySelector('input.wm-langpick-input'); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
+const pickRows = () => [...picker().querySelectorAll('.wm-langpick-item')];
+langBtn().click();
+assert(picker() && langBtn().classList.contains('is-open') && pickRows().length > 10, '按語言名稱：打開語言選單');
+assert(pickRows().find(r => r.classList.contains('is-active')).classList.contains('is-current'), '語言選單打開時反白現在的語言');
+pickType('js');
+assert(pickRows()[0].querySelector('.wm-langpick-code').textContent === 'javascript' && pickRows()[0].classList.contains('is-active'), '打 js：JavaScript 排第一、反白：' + pickRows().map(r => r.textContent).join('|'));
+pickKey('Enter');
+assert(!picker() && view.getViewData().includes('```javascript\n') && langBtn().dataset.lang === 'javascript', 'Enter：改成 JavaScript、關掉選單：' + JSON.stringify(view.getViewData()));
+langBtn().click();
+pickType('kotlin');
+assert(pickRows().length === 1 && pickRows()[0].classList.contains('is-custom') && pickRows()[0].textContent.includes('kotlin'), '清單外的語言：只有一項「使用 kotlin」');
+pickKey('Enter');
+assert(view.getViewData().includes('```kotlin\n') && langBtn().textContent.includes('kotlin'), '用打的字當語言：' + JSON.stringify(view.getViewData()));
+langBtn().click();
+assert(pickRows().at(-1).classList.contains('is-current') && pickRows().at(-1).textContent.includes('kotlin'), '清單外的語言放在清單最後並打勾');
+pickKey('Escape');
+assert(!picker() && !langBtn().classList.contains('is-open') && view.getViewData().includes('```kotlin\n'), 'Esc：關掉選單，語言不變');
+langBtn().click();
+pickRows()[0].click();
+assert(!picker() && view.getViewData().includes('```\ndef') , '點「純文字」：拿掉語言：' + JSON.stringify(view.getViewData()));
 
 // ======== Markdown 相容：中文旁的粗體、標題不能對齊／縮排 ========
 view.setViewData('前「引號」後文\n', true);
